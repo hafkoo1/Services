@@ -1,0 +1,31 @@
+﻿@model List<Services.Models.Order>
+
+<h2>Список замовлень</h2>
+
+<table border="1" cellpadding="5" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background-color: #f2f2f2;">
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Примітка</th>
+            <th>Ціна</th>
+            <th>К-сть</th>
+            <th>Статус</th>
+            <th>Сума</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.Id</td>
+                <td>@x.Title</td>
+                <td>@x.Note</td>
+                <td>@x.Price</td>
+                <td>@x.Amount</td>
+                <td>@x.Status</td>
+                <td>@x.Total</td>
+            </tr>
+        }
+    </tbody>
+</table>

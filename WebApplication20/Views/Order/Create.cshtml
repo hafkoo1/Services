@@ -1,0 +1,18 @@
+﻿@model Services.Models.Order
+
+<h2>Створення замовлення</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <p style="color:red;">@Html.ValidationSummary(true)</p>
+}
+
+<form asp-action="Create" method="post">
+    <p>Назва товару: <br /><input asp-for="Title" required /></p>
+    <p>Примітка: <br /><input asp-for="Note" /></p>
+    <p>Ціна: <br /><input asp-for="Price" type="number" step="0.01" required /></p>
+    <p>Кількість: <br /><input asp-for="Amount" type="number" min="1" required /></p>
+    <p>Наявність на складі: <br /><input asp-for="InStock" type="number" min="0" required /></p>
+
+    <button type="submit">Зберегти</button>
+</form>
